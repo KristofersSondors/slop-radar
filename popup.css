@@ -1,0 +1,461 @@
+* { box-sizing: border-box; }
+
+:root {
+  --canvas: #f5f4ef;
+  --card: #ffffff;
+  --surface: #f7f6f2;
+  --line: #e6e5de;
+  --line-strong: #d2d1c8;
+  --ink: #111412;
+  --ink-2: #525753;
+  --ink-3: #848984;
+  --wine: #8e2939;
+  --wine-soft: rgba(142, 41, 57, 0.08);
+  --forest: #1f5c44;
+  --forest-soft: rgba(31, 92, 68, 0.09);
+  --sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  margin: 0;
+  width: 400px;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 500 13px/1.45 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden { display: none !important; }
+
+.sr-app {
+  padding: 0 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Top navigation tabs (Pangram style) */
+.sr-top-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+  margin: 0 -14px;
+  padding: 0 14px;
+  background: var(--card);
+}
+
+.sr-top-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 0;
+  background: transparent;
+  padding: 13px 10px;
+  font: 600 13px/1 var(--sans);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.sr-top-tab:hover { color: var(--ink); }
+
+.sr-top-tab.active {
+  color: var(--wine);
+}
+
+.sr-top-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--wine);
+  border-radius: 2px;
+}
+
+/* Loading / Error */
+.sr-state {
+  padding: 36px 20px;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--ink-2);
+}
+
+.sr-state.sr-error { color: var(--wine); }
+
+/* Main spacious card */
+.sr-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sr-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sr-head-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.sr-badge-icon {
+  display: block;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.sr-brand-title {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.sr-head-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.sr-verdict {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.sr-sub {
+  font-size: 12px;
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+
+.sr-summary-copy {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* Pangram-style 240° open two-tone arc gauge */
+.sr-gauge-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2px 0 -8px;
+}
+
+.sr-gauge {
+  display: block;
+  overflow: visible;
+}
+
+.sr-arc-track {
+  stroke: #ecebe5;
+  stroke-width: 11;
+  stroke-linecap: round;
+}
+
+.sr-arc-slop {
+  stroke: var(--wine);
+  stroke-width: 11;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.35s ease;
+}
+
+.sr-arc-clean {
+  stroke: var(--forest);
+  stroke-width: 11;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.35s ease;
+}
+
+.sr-gauge-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 10px;
+}
+
+.sr-pct-row {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-pct {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.sr-pct-sign {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.sr-pct-label {
+  font-size: 12px;
+  color: var(--ink-3);
+  margin-top: 5px;
+}
+
+/* Inline legend */
+.sr-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  font-size: 12px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sr-legend b {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.sr-swatch {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.sr-swatch.slop { background: var(--wine); }
+.sr-swatch.clean { background: var(--forest); }
+
+/* Clickable insight rows (Pangram cards) */
+.sr-insights {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sr-insight-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 13px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.sr-insight-card:hover {
+  border-color: var(--line-strong);
+  background: var(--surface);
+}
+
+.sr-insight-icon {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: transparent;
+  color: var(--wine);
+}
+
+.sr-insight-icon.clean {
+  background: transparent;
+  color: var(--forest);
+}
+
+.sr-insight-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.sr-chevron {
+  color: var(--ink-3);
+  flex-shrink: 0;
+}
+
+/* Action buttons */
+.sr-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.sr-btn {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font: 600 12.5px/1 var(--sans);
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.sr-btn-primary {
+  background: var(--ink);
+  color: #ffffff;
+  border: 1px solid var(--ink);
+}
+
+.sr-btn-primary:hover {
+  background: var(--wine);
+  border-color: var(--wine);
+}
+
+.sr-btn-ghost {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+}
+
+.sr-btn-ghost:hover { background: var(--surface); }
+
+/* Details tab */
+.sr-details-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sr-host {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sr-pillar-pills {
+  display: flex;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.sr-pillar-pills b {
+  font-family: var(--mono);
+  color: var(--ink);
+  font-weight: 600;
+  margin-left: 2px;
+}
+
+.sr-filter-row {
+  display: flex;
+  gap: 6px;
+}
+
+.sr-filter {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  font: 600 11.5px/1 var(--sans);
+  padding: 6px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.sr-filter.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+}
+
+.sr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 340px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.sr-list::-webkit-scrollbar { width: 4px; }
+.sr-list::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 99px; }
+
+.sr-row {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sr-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sr-row-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.sr-pts {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--wine);
+  flex-shrink: 0;
+}
+
+.sr-row-detail {
+  font-size: 11.5px;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+
+.sr-empty {
+  padding: 24px 12px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}

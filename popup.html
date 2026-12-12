@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SlopRadar</title>
+  <link rel="stylesheet" href="fonts/fonts.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="sr-app">
+    <nav class="sr-top-tabs" role="tablist">
+      <button type="button" class="sr-top-tab active" data-view="overview" role="tab" aria-selected="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M12 12l4 -4"/><path d="M12 12v.01"/></svg>
+        Overview
+      </button>
+      <button type="button" class="sr-top-tab" data-view="details" role="tab" aria-selected="false">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        Details
+      </button>
+    </nav>
+
+    <div id="state-loading" class="sr-state">Scanning active page...</div>
+    <div id="state-error" class="sr-state sr-error hidden"></div>
+
+    <div id="report" class="hidden">
+      <!-- OVERVIEW TAB -->
+      <section id="view-overview" class="sr-card">
+        <header class="sr-card-head">
+          <div class="sr-head-left">
+            <img src="icons/icon48.png" alt="SlopRadar" class="sr-badge-icon" width="34" height="34" />
+            <div>
+              <div class="sr-brand-title">SlopRadar</div>
+              <div id="word-sub" class="sr-sub">0 words scanned</div>
+            </div>
+          </div>
+          <div class="sr-head-right">
+            <h1 id="verdict" class="sr-verdict">Heavy AI Slop</h1>
+          </div>
+        </header>
+
+        <p id="summary-copy" class="sr-summary-copy"></p>
+
+        <div class="sr-gauge-wrap">
+          <svg class="sr-gauge" viewBox="0 0 220 190" width="210" height="182" aria-hidden="true">
+            <path id="arc-track" class="sr-arc-track" fill="none" />
+            <path id="arc-slop" class="sr-arc-slop" fill="none" />
+            <path id="arc-clean" class="sr-arc-clean" fill="none" />
+          </svg>
+          <div class="sr-gauge-center">
+            <div class="sr-pct-row"><span id="score-num" class="sr-pct">0</span><span class="sr-pct-sign">%</span></div>
+            <div class="sr-pct-label">AI slop score</div>
+          </div>
+        </div>
+
+        <div class="sr-legend">
+          <span><i class="sr-swatch slop"></i>AI Slop <b id="leg-slop">0%</b></span>
+          <span><i class="sr-swatch clean"></i>Clean <b id="leg-clean">100%</b></span>
+        </div>
+
+        <div id="overview-insights" class="sr-insights"></div>
+
+        <div class="sr-actions">
+          <button id="btn-highlight" class="sr-btn sr-btn-primary" type="button">
+            <span id="btn-highlight-label">Highlight on page</span>
+          </button>
+          <button id="btn-copy" class="sr-btn sr-btn-ghost" type="button">
+            <span id="btn-copy-label">Copy audit</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- DETAILS TAB -->
+      <section id="view-details" class="sr-card hidden">
+        <div class="sr-details-head">
+          <span id="host" class="sr-host">active tab</span>
+          <div class="sr-pillar-pills">
+            <span>Copy <b id="p-copy">0/45</b></span>
+            <span>Build <b id="p-build">0/35</b></span>
+            <span>Trust <b id="p-trust">0/20</b></span>
+          </div>
+        </div>
+
+        <div class="sr-filter-row" role="tablist">
+          <button type="button" class="sr-filter active" data-cat="all">All</button>
+          <button type="button" class="sr-filter" data-cat="Copy Slop">Copy</button>
+          <button type="button" class="sr-filter" data-cat="Build Slop">Build</button>
+          <button type="button" class="sr-filter" data-cat="SEO Trust">Trust</button>
+        </div>
+
+        <div id="findings-list" class="sr-list"></div>
+      </section>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
